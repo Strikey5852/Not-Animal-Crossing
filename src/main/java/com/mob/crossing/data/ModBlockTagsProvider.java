@@ -18,5 +18,14 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
     protected void addTags(HolderLookup.Provider provider) {
         tag(BlockTags.MINEABLE_WITH_SHOVEL)
             .add(MobCrossing.PETRIFIED_DIRT.get());
+        tag(BlockTags.SMALL_FLOWERS)
+            .add(MobCrossing.BLUE_ROSE.get())
+            .add(MobCrossing.LILIE.get())
+            .add(MobCrossing.PINK_WINDFLOWER.get())
+            .add(MobCrossing.PURPLE_HYACINTH.get())
+            .add(MobCrossing.RED_COSMOS.get())
+            .add(MobCrossing.WHITE_MUM.get())
+            .add(MobCrossing.YELLOW_PANSIE.get())
+            .add(MobCrossing.YELLOW_TULIP.get());
     }
 }

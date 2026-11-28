@@ -15,6 +15,7 @@ import com.mob.crossing.data.client.ModItemModelProvider;
 import com.mob.crossing.data.client.ModLangProvider;
 import com.mob.crossing.data.ModBlockLootProvider;
 import com.mob.crossing.data.ModBlockTagsProvider;
+import com.mob.crossing.data.ModItemTagsProvider;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
@@ -69,42 +70,42 @@ public class MobCrossing {
     public static final DeferredBlock<Block> WEED = BLOCKS.register("weed", WeedBlock::new);
     public static final DeferredItem<BlockItem> WEED_ITEM = ITEMS.registerSimpleBlockItem("weed", WEED);
 
-    public static final DeferredBlock<Block> BLUE_ROSE = BLOCKS.register("blue_rose", () -> new FlowerBlock(MobEffects.NIGHT_VISION, 0.4F, BlockBehaviour.Properties.of()
+    public static final DeferredBlock<Block> BLUE_ROSE = BLOCKS.register("blue_rose", () -> new FlowerBlock(MobEffects.NIGHT_VISION, 5.0F, BlockBehaviour.Properties.of()
             .mapColor(MapColor.PLANT)
             .sound(SoundType.GRASS)
             .noCollission()));
     public static final DeferredItem<BlockItem> BLUE_ROSE_ITEM = ITEMS.registerSimpleBlockItem("blue_rose", BLUE_ROSE);
-    public static final DeferredBlock<Block> LILIE = BLOCKS.register("lilie", () -> new FlowerBlock(MobEffects.ABSORPTION, 0.4F, BlockBehaviour.Properties.of()
+    public static final DeferredBlock<Block> LILIE = BLOCKS.register("lilie", () -> new FlowerBlock(MobEffects.ABSORPTION, 6.0F, BlockBehaviour.Properties.of()
             .mapColor(MapColor.PLANT)
             .sound(SoundType.GRASS)
             .noCollission()));
     public static final DeferredItem<BlockItem> LILIE_ITEM = ITEMS.registerSimpleBlockItem("lilie", LILIE);
-    public static final DeferredBlock<Block> PINK_WINDFLOWER = BLOCKS.register("pink_windflower", () -> new FlowerBlock(MobEffects.JUMP, 0.4F, BlockBehaviour.Properties.of()
+    public static final DeferredBlock<Block> PINK_WINDFLOWER = BLOCKS.register("pink_windflower", () -> new FlowerBlock(MobEffects.JUMP, 6.0F, BlockBehaviour.Properties.of()
             .mapColor(MapColor.PLANT)
             .sound(SoundType.GRASS)
             .noCollission()));
     public static final DeferredItem<BlockItem> PINK_WINDFLOWER_ITEM = ITEMS.registerSimpleBlockItem("pink_windflower", PINK_WINDFLOWER);
-    public static final DeferredBlock<Block> PURPLE_HYACINTH = BLOCKS.register("purple_hyacinth", () -> new FlowerBlock(MobEffects.SLOW_FALLING, 0.4F, BlockBehaviour.Properties.of()
+    public static final DeferredBlock<Block> PURPLE_HYACINTH = BLOCKS.register("purple_hyacinth", () -> new FlowerBlock(MobEffects.SLOW_FALLING, 7.0F, BlockBehaviour.Properties.of()
             .mapColor(MapColor.PLANT)
             .sound(SoundType.GRASS)
             .noCollission()));
     public static final DeferredItem<BlockItem> PURPLE_HYACINTH_ITEM = ITEMS.registerSimpleBlockItem("purple_hyacinth", PURPLE_HYACINTH);
-    public static final DeferredBlock<Block> RED_COSMOS = BLOCKS.register("red_cosmos", () -> new FlowerBlock(MobEffects.MOVEMENT_SPEED, 0.4F, BlockBehaviour.Properties.of()
+    public static final DeferredBlock<Block> RED_COSMOS = BLOCKS.register("red_cosmos", () -> new FlowerBlock(MobEffects.MOVEMENT_SPEED, 6.0F, BlockBehaviour.Properties.of()
             .mapColor(MapColor.PLANT)
             .sound(SoundType.GRASS)
             .noCollission()));
     public static final DeferredItem<BlockItem> RED_COSMOS_ITEM = ITEMS.registerSimpleBlockItem("red_cosmos", RED_COSMOS);
-    public static final DeferredBlock<Block> WHITE_MUM = BLOCKS.register("white_mum", () -> new FlowerBlock(MobEffects.HEALTH_BOOST, 0.4F, BlockBehaviour.Properties.of()
+    public static final DeferredBlock<Block> WHITE_MUM = BLOCKS.register("white_mum", () -> new FlowerBlock(MobEffects.HEALTH_BOOST, 6.0F, BlockBehaviour.Properties.of()
             .mapColor(MapColor.PLANT)
             .sound(SoundType.GRASS)
             .noCollission()));
     public static final DeferredItem<BlockItem> WHITE_MUM_ITEM = ITEMS.registerSimpleBlockItem("white_mum", WHITE_MUM);
-    public static final DeferredBlock<Block> YELLOW_PANSIE = BLOCKS.register("yellow_pansie", () -> new FlowerBlock(MobEffects.DAMAGE_RESISTANCE, 0.4F, BlockBehaviour.Properties.of()
+    public static final DeferredBlock<Block> YELLOW_PANSIE = BLOCKS.register("yellow_pansie", () -> new FlowerBlock(MobEffects.DAMAGE_RESISTANCE, 5.0F, BlockBehaviour.Properties.of()
             .mapColor(MapColor.PLANT)
             .sound(SoundType.GRASS)
             .noCollission()));
     public static final DeferredItem<BlockItem> YELLOW_PANSIE_ITEM = ITEMS.registerSimpleBlockItem("yellow_pansie", YELLOW_PANSIE);
-    public static final DeferredBlock<Block> YELLOW_TULIP = BLOCKS.register("yellow_tulip", () -> new FlowerBlock(MobEffects.REGENERATION, 0.4F, BlockBehaviour.Properties.of()
+    public static final DeferredBlock<Block> YELLOW_TULIP = BLOCKS.register("yellow_tulip", () -> new FlowerBlock(MobEffects.REGENERATION, 8.0F, BlockBehaviour.Properties.of()
             .mapColor(MapColor.PLANT)
             .sound(SoundType.GRASS)
             .noCollission()));
@@ -145,8 +146,12 @@ public class MobCrossing {
         modEventBus.addListener(this::commonSetup);
         // Data providers
         modEventBus.addListener(ModBlockLootProvider::onGatherData);
-        modEventBus.addListener((GatherDataEvent event) -> event.getGenerator().addProvider(true,
-            new ModBlockTagsProvider(event.getGenerator().getPackOutput(), event.getLookupProvider(), event.getExistingFileHelper())));
+        modEventBus.addListener((GatherDataEvent event) -> {
+            ModBlockTagsProvider blockTags = event.getGenerator().addProvider(true,
+                new ModBlockTagsProvider(event.getGenerator().getPackOutput(), event.getLookupProvider(), event.getExistingFileHelper()));
+            event.getGenerator().addProvider(true, new ModItemTagsProvider(event.getGenerator().getPackOutput(),
+                event.getLookupProvider(), blockTags.contentsGetter(), event.getExistingFileHelper()));
+        });
         modEventBus.addListener((GatherDataEvent event) -> event.getGenerator().addProvider(true,
             new ModItemModelProvider(event.getGenerator().getPackOutput(), event.getExistingFileHelper())));
         modEventBus.addListener((GatherDataEvent event) -> event.getGenerator().addProvider(true,
