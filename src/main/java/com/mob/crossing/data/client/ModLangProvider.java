@@ -27,6 +27,7 @@ public class ModLangProvider extends LanguageProvider {
         addBlockIfAbsent(MobCrossing.WHITE_MUM.get(), "White Mum");
         addBlockIfAbsent(MobCrossing.YELLOW_PANSIE.get(), "Yellow Pansie");
         addBlockIfAbsent(MobCrossing.YELLOW_TULIP.get(), "Yellow Tulip");
+        addBlockIfAbsent(MobCrossing.BARBECUE_GRILL.get(), "Barbecue Grill");
         addItemIfAbsent(MobCrossing.FOSSIL.get(), "Fossil");
         addItemIfAbsent(MobCrossing.BELL.get(), "Bell");
         addItemIfAbsent(MobCrossing.BELL_BAG.get(), "Small Bell Bag");

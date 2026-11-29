@@ -1,0 +1,39 @@
+{
+  "parent": "block/block",
+  "textures": {
+    "0": "mobcrossing:block/barbecue_grill",
+    "particle": "mobcrossing:block/barbecue_grill"
+  },
+  "elements": [
+    {
+      "from": [7.75, 0, -2.25],
+      "to": [7.75, 11, 17.75],
+      "rotation": {"angle": 45, "axis": "y", "origin": [8, 7, 7.75]},
+      "faces": {
+        "east": {"uv": [0.125, 5.5, 2.625, 6.875], "texture": "#0"},
+        "west": {"uv": [2.625, 5.5, 0.125, 6.875], "texture": "#0"}
+      }
+    },
+    {
+      "from": [-2.25, 0, 7.75],
+      "to": [17.75, 11, 7.75],
+      "rotation": {"angle": 45, "axis": "y", "origin": [7.75, 7, 7.5]},
+      "faces": {
+        "north": {"uv": [0.125, 6.875, 2.625, 8.25], "texture": "#0"},
+        "south": {"uv": [2.625, 6.875, 0.125, 8.25], "texture": "#0"}
+      }
+    },
+    {
+      "from": [0, 11, 0],
+      "to": [16, 16, 16],
+      "faces": {
+        "north": {"uv": [2, 4.875, 4, 5.5], "texture": "#0"},
+        "east": {"uv": [0, 4.875, 2, 5.5], "texture": "#0"},
+        "south": {"uv": [6, 4.875, 8, 5.5], "texture": "#0"},
+        "west": {"uv": [4, 4.875, 6, 5.5], "texture": "#0"},
+        "up": {"uv": [4, 4.875, 2, 2.875], "texture": "#0"},
+        "down": {"uv": [6, 2.875, 4, 4.875], "texture": "#0"}
+      }
+    }
+  ]
+}

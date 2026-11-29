@@ -1,5 +1,6 @@
 package com.mob.crossing;
 
+import com.mob.crossing.client.BarbecueGrillRenderer;
 import net.minecraft.client.renderer.ItemBlockRenderTypes;
 import net.minecraft.client.renderer.RenderType;
 import net.neoforged.api.distmarker.Dist;
@@ -8,6 +9,8 @@ import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
+import net.neoforged.neoforge.client.event.EntityRenderersEvent;
+import net.neoforged.neoforge.client.event.ModelEvent;
 import net.neoforged.neoforge.client.gui.ConfigurationScreen;
 import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
 
@@ -30,6 +33,17 @@ public class MobCrossingClient {
             ItemBlockRenderTypes.setRenderLayer(MobCrossing.WHITE_MUM.get(), RenderType.cutout());
             ItemBlockRenderTypes.setRenderLayer(MobCrossing.YELLOW_PANSIE.get(), RenderType.cutout());
             ItemBlockRenderTypes.setRenderLayer(MobCrossing.YELLOW_TULIP.get(), RenderType.cutout());
+            ItemBlockRenderTypes.setRenderLayer(MobCrossing.BARBECUE_GRILL.get(), RenderType.cutout());
         });
+    }
+
+    @SubscribeEvent
+    static void onRegisterRenderers(EntityRenderersEvent.RegisterRenderers event) {
+        event.registerBlockEntityRenderer(MobCrossing.BARBECUE_GRILL_BLOCK_ENTITY.get(), BarbecueGrillRenderer::new);
+    }
+
+    @SubscribeEvent
+    static void onRegisterModels(ModelEvent.RegisterAdditional event) {
+        event.register(BarbecueGrillRenderer.LID);
     }
 }

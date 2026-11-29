@@ -1,10 +1,12 @@
 package com.mob.crossing.data;
 
 import com.mob.crossing.MobCrossing;
+import com.mob.crossing.block.BarbecueGrillBlock;
 import com.mob.crossing.block.WeedBlock;
 import net.minecraft.data.loot.BlockLootSubProvider;
 import net.minecraft.data.loot.LootTableProvider;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 import net.minecraft.world.level.storage.loot.LootPool;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.entries.LootItem;
@@ -107,6 +109,8 @@ public class ModBlockLootProvider {
                                 .add(LootItem.lootTableItem(MobCrossing.PETRIFIED_DIRT.get()))
                             )
                         );
+
+                        add(MobCrossing.BARBECUE_GRILL.get(), createSinglePropConditionTable(MobCrossing.BARBECUE_GRILL.get(), BarbecueGrillBlock.HALF, DoubleBlockHalf.LOWER));
                     }
 
                     @Override
@@ -114,7 +118,7 @@ public class ModBlockLootProvider {
                         return Set.of(MobCrossing.WEED.get(), MobCrossing.BLUE_ROSE.get(), MobCrossing.LILIE.get(),
                             MobCrossing.PINK_WINDFLOWER.get(), MobCrossing.PURPLE_HYACINTH.get(), MobCrossing.RED_COSMOS.get(),
                             MobCrossing.WHITE_MUM.get(), MobCrossing.YELLOW_PANSIE.get(), MobCrossing.YELLOW_TULIP.get(),
-                            MobCrossing.PETRIFIED_DIRT.get());
+                            MobCrossing.PETRIFIED_DIRT.get(), MobCrossing.BARBECUE_GRILL.get());
                     }
                 },
                 LootContextParamSets.BLOCK

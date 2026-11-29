@@ -1,0 +1,9 @@
+{
+  "variants": {
+    "facing=north,half=lower": { "model": "mobcrossing:block/barbecue_grill" },
+    "facing=east,half=lower": { "model": "mobcrossing:block/barbecue_grill", "y": 90 },
+    "facing=south,half=lower": { "model": "mobcrossing:block/barbecue_grill", "y": 180 },
+    "facing=west,half=lower": { "model": "mobcrossing:block/barbecue_grill", "y": 270 },
+    "half=upper": { "model": "mobcrossing:block/barbecue_grill" }
+  }
+}

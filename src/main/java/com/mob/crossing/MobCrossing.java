@@ -4,6 +4,8 @@ import org.slf4j.Logger;
 
 import com.mojang.logging.LogUtils;
 
+import com.mob.crossing.block.BarbecueGrillBlock;
+import com.mob.crossing.block.BarbecueGrillBlockEntity;
 import com.mob.crossing.block.PetrifiedDirtBlock;
 import com.mob.crossing.block.PetrifiedDirtBlockEntity;
 import com.mob.crossing.block.WeedBlock;
@@ -16,6 +18,7 @@ import com.mob.crossing.data.client.ModLangProvider;
 import com.mob.crossing.data.ModBlockLootProvider;
 import com.mob.crossing.data.ModBlockTagsProvider;
 import com.mob.crossing.data.ModItemTagsProvider;
+import com.mob.crossing.data.ModRecipeProvider;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
@@ -30,7 +33,9 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 import net.minecraft.world.level.material.MapColor;
+import net.minecraft.world.level.material.PushReaction;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.Mod;
@@ -110,8 +115,20 @@ public class MobCrossing {
             .sound(SoundType.GRASS)
             .noCollission()));
     public static final DeferredItem<BlockItem> YELLOW_TULIP_ITEM = ITEMS.registerSimpleBlockItem("yellow_tulip", YELLOW_TULIP);
+    public static final DeferredBlock<BarbecueGrillBlock> BARBECUE_GRILL = BLOCKS.register("barbecue_grill", () -> new BarbecueGrillBlock(BlockBehaviour.Properties.of()
+            .mapColor(MapColor.COLOR_RED)
+            .strength(3.5F)
+            .sound(SoundType.METAL)
+            .requiresCorrectToolForDrops()
+            .noOcclusion()
+            .pushReaction(PushReaction.BLOCK)
+            .lightLevel(state -> state.getValue(BarbecueGrillBlock.HALF) == DoubleBlockHalf.UPPER ? 0 : state.getValue(BarbecueGrillBlock.OPEN) ? 12 : 6)));
+    public static final DeferredItem<BlockItem> BARBECUE_GRILL_ITEM = ITEMS.registerSimpleBlockItem("barbecue_grill", BARBECUE_GRILL);
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<?>> PETRIFIED_DIRT_BLOCK_ENTITY = BLOCK_ENTITIES.register("petrified_dirt", ()
             -> net.minecraft.world.level.block.entity.BlockEntityType.Builder.of(PetrifiedDirtBlockEntity::new, PETRIFIED_DIRT.get())
+            .build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<BarbecueGrillBlockEntity>> BARBECUE_GRILL_BLOCK_ENTITY = BLOCK_ENTITIES.register("barbecue_grill", ()
+            -> BlockEntityType.Builder.of(BarbecueGrillBlockEntity::new, BARBECUE_GRILL.get())
             .build(null));
 
     public static final DeferredHolder<CreativeModeTab, CreativeModeTab> CREATIVE_TAB = CREATIVE_MODE_TABS.register("mobcrossing_tab", () -> CreativeModeTab.builder()
@@ -134,6 +151,7 @@ public class MobCrossing {
                 output.accept(WHITE_MUM_ITEM.get());
                 output.accept(YELLOW_PANSIE_ITEM.get());
                 output.accept(YELLOW_TULIP_ITEM.get());
+                output.accept(BARBECUE_GRILL_ITEM.get());
                 output.accept(CHERRY.get());
                 output.accept(COCONUT.get());
                 output.accept(ORANGE.get());
@@ -156,6 +174,8 @@ public class MobCrossing {
             new ModItemModelProvider(event.getGenerator().getPackOutput(), event.getExistingFileHelper())));
         modEventBus.addListener((GatherDataEvent event) -> event.getGenerator().addProvider(true,
             new ModLangProvider(event.getGenerator().getPackOutput())));
+        modEventBus.addListener((GatherDataEvent event) -> event.getGenerator().addProvider(true,
+            new ModRecipeProvider(event.getGenerator().getPackOutput(), event.getLookupProvider())));
 
         BLOCKS.register(modEventBus);
         ITEMS.register(modEventBus);

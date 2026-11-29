@@ -31,6 +31,8 @@ public class ModItemModelProvider extends ItemModelProvider {
         basicItem(MobCrossing.YELLOW_PANSIE_ITEM.get());
         basicItem(MobCrossing.YELLOW_TULIP_ITEM.get());
 
+        withExistingParent("barbecue_grill", mcLoc("item/generated")).texture("layer0", modLoc("block/barbecue_grill"));
+
         // bell item model
         basicItem(MobCrossing.BELL.get());
 
