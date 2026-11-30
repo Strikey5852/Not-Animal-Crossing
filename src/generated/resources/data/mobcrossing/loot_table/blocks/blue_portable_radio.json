@@ -3,14 +3,19 @@
   "pools": [
     {
       "bonus_rolls": 0.0,
-      "conditions": [
-        {
-          "condition": "minecraft:survives_explosion"
-        }
-      ],
       "entries": [
         {
           "type": "minecraft:item",
+          "functions": [
+            {
+              "function": "minecraft:copy_components",
+              "include": [
+                "minecraft:container",
+                "mobcrossing:radio_playback"
+              ],
+              "source": "block_entity"
+            }
+          ],
           "name": "mobcrossing:blue_portable_radio"
         }
       ],

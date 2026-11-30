@@ -1,39 +1,40 @@
 package com.mob.crossing;
 
-import org.slf4j.Logger;
-
-import com.mojang.logging.LogUtils;
-
 import com.mob.crossing.block.BarbecueGrillBlock;
 import com.mob.crossing.block.BarbecueGrillBlockEntity;
 import com.mob.crossing.block.PetrifiedDirtBlock;
 import com.mob.crossing.block.PetrifiedDirtBlockEntity;
 import com.mob.crossing.block.PortableRadioBlock;
+import com.mob.crossing.block.PortableRadioBlockEntity;
 import com.mob.crossing.block.WeedBlock;
-
-import net.minecraft.world.level.block.FlowerBlock;
-import net.minecraft.world.effect.MobEffects;
-
-import com.mob.crossing.data.client.ModBlockStateProvider;
-import com.mob.crossing.data.client.ModItemModelProvider;
-import com.mob.crossing.data.client.ModLangProvider;
+import com.mob.crossing.client.RadioSounds;
 import com.mob.crossing.data.ModBlockLootProvider;
 import com.mob.crossing.data.ModBlockTagsProvider;
 import com.mob.crossing.data.ModItemTagsProvider;
 import com.mob.crossing.data.ModRecipeProvider;
+import com.mob.crossing.data.client.ModBlockStateProvider;
+import com.mob.crossing.data.client.ModItemModelProvider;
+import com.mob.crossing.data.client.ModLangProvider;
+import com.mob.crossing.item.RadioPlayback;
+import com.mob.crossing.network.RadioPlayPayload;
+import com.mob.crossing.network.RadioStopPayload;
+import com.mojang.logging.LogUtils;
 import net.minecraft.Util;
+import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.FlowerBlock;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
@@ -42,17 +43,19 @@ import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.config.ModConfig;
-import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.neoforged.neoforge.common.NeoForge;
-import net.neoforged.neoforge.event.server.ServerStartingEvent;
 import net.neoforged.neoforge.data.event.GatherDataEvent;
+import net.neoforged.neoforge.event.server.ServerStartingEvent;
+import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
+import org.slf4j.Logger;
 
 import java.util.EnumMap;
 import java.util.Map;
@@ -65,6 +68,11 @@ public class MobCrossing {
     public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(MODID);
     public static final DeferredRegister<CreativeModeTab> CREATIVE_MODE_TABS = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, MODID);
     public static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITIES = DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, MODID);
+    public static final DeferredRegister.DataComponents DATA_COMPONENTS = DeferredRegister.createDataComponents(Registries.DATA_COMPONENT_TYPE, MODID);
+
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<RadioPlayback>> RADIO_PLAYBACK = DATA_COMPONENTS.registerComponentType("radio_playback", builder -> builder
+            .persistent(RadioPlayback.CODEC)
+            .networkSynchronized(RadioPlayback.STREAM_CODEC));
 
     public static final DeferredBlock<PetrifiedDirtBlock> PETRIFIED_DIRT = BLOCKS.register("petrified_dirt", PetrifiedDirtBlock::new);
     public static final DeferredItem<BlockItem> PETRIFIED_DIRT_ITEM = ITEMS.registerSimpleBlockItem("petrified_dirt", PETRIFIED_DIRT);
@@ -150,6 +158,9 @@ public class MobCrossing {
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<BarbecueGrillBlockEntity>> BARBECUE_GRILL_BLOCK_ENTITY = BLOCK_ENTITIES.register("barbecue_grill", ()
             -> BlockEntityType.Builder.of(BarbecueGrillBlockEntity::new, BARBECUE_GRILL.get())
             .build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PortableRadioBlockEntity>> PORTABLE_RADIO_BLOCK_ENTITY = BLOCK_ENTITIES.register("portable_radio", ()
+            -> BlockEntityType.Builder.of(PortableRadioBlockEntity::new, PORTABLE_RADIOS.values().stream().map(DeferredBlock::get).toArray(Block[]::new))
+            .build(null));
 
     public static final DeferredHolder<CreativeModeTab, CreativeModeTab> CREATIVE_TAB = CREATIVE_MODE_TABS.register("mobcrossing_tab", () -> CreativeModeTab.builder()
             .title(Component.translatable("itemGroup.mobcrossing"))
@@ -183,6 +194,7 @@ public class MobCrossing {
 
     public MobCrossing(IEventBus modEventBus, ModContainer modContainer) {
         modEventBus.addListener(this::commonSetup);
+        modEventBus.addListener(this::registerPayloads);
         // Data providers
         modEventBus.addListener(ModBlockLootProvider::onGatherData);
         modEventBus.addListener((GatherDataEvent event) -> {
@@ -203,6 +215,7 @@ public class MobCrossing {
         BLOCKS.register(modEventBus);
         ITEMS.register(modEventBus);
         BLOCK_ENTITIES.register(modEventBus);
+        DATA_COMPONENTS.register(modEventBus);
         CREATIVE_MODE_TABS.register(modEventBus);
 
         NeoForge.EVENT_BUS.register(this);
@@ -216,6 +229,12 @@ public class MobCrossing {
         }
 
         Config.ITEM_STRINGS.get().forEach((item) -> LOGGER.info("ITEM >> {}", item));
+    }
+
+    private void registerPayloads(RegisterPayloadHandlersEvent event) {
+        event.registrar("1")
+                .playToClient(RadioPlayPayload.TYPE, RadioPlayPayload.STREAM_CODEC, (payload, context) -> RadioSounds.play(payload))
+                .playToClient(RadioStopPayload.TYPE, RadioStopPayload.STREAM_CODEC, (payload, context) -> RadioSounds.stop(payload));
     }
 
     @SubscribeEvent
