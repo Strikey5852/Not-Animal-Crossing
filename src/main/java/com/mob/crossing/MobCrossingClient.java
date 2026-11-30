@@ -11,6 +11,7 @@ import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.event.ModelEvent;
+import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent;
 import net.neoforged.neoforge.client.gui.ConfigurationScreen;
 import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
 
@@ -34,6 +35,7 @@ public class MobCrossingClient {
             ItemBlockRenderTypes.setRenderLayer(MobCrossing.YELLOW_PANSIE.get(), RenderType.cutout());
             ItemBlockRenderTypes.setRenderLayer(MobCrossing.YELLOW_TULIP.get(), RenderType.cutout());
             ItemBlockRenderTypes.setRenderLayer(MobCrossing.BARBECUE_GRILL.get(), RenderType.cutout());
+            MobCrossing.PORTABLE_RADIOS.values().forEach(radio -> ItemBlockRenderTypes.setRenderLayer(radio.get(), RenderType.cutout()));
         });
     }
 
@@ -45,5 +47,17 @@ public class MobCrossingClient {
     @SubscribeEvent
     static void onRegisterModels(ModelEvent.RegisterAdditional event) {
         event.register(BarbecueGrillRenderer.LID);
+    }
+
+    @SubscribeEvent
+    static void onRegisterBlockColors(RegisterColorHandlersEvent.Block event) {
+        MobCrossing.PORTABLE_RADIOS.forEach((color, radio) ->
+                event.register((state, level, pos, tintIndex) -> tintIndex == 0 ? color.getTextureDiffuseColor() : -1, radio.get()));
+    }
+
+    @SubscribeEvent
+    static void onRegisterItemColors(RegisterColorHandlersEvent.Item event) {
+        MobCrossing.PORTABLE_RADIOS.forEach((color, radio) ->
+                event.register((stack, tintIndex) -> tintIndex == 0 ? color.getTextureDiffuseColor() : -1, radio));
     }
 }

@@ -33,6 +33,8 @@ public class ModItemModelProvider extends ItemModelProvider {
 
         withExistingParent("barbecue_grill", mcLoc("item/generated")).texture("layer0", modLoc("block/barbecue_grill"));
 
+        MobCrossing.PORTABLE_RADIOS.values().forEach(radio -> withExistingParent(radio.getId().getPath(), modLoc("block/portable_radio")));
+
         // bell item model
         basicItem(MobCrossing.BELL.get());
 

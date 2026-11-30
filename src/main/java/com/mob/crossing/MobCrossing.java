@@ -8,23 +8,27 @@ import com.mob.crossing.block.BarbecueGrillBlock;
 import com.mob.crossing.block.BarbecueGrillBlockEntity;
 import com.mob.crossing.block.PetrifiedDirtBlock;
 import com.mob.crossing.block.PetrifiedDirtBlockEntity;
+import com.mob.crossing.block.PortableRadioBlock;
 import com.mob.crossing.block.WeedBlock;
 
 import net.minecraft.world.level.block.FlowerBlock;
 import net.minecraft.world.effect.MobEffects;
 
+import com.mob.crossing.data.client.ModBlockStateProvider;
 import com.mob.crossing.data.client.ModItemModelProvider;
 import com.mob.crossing.data.client.ModLangProvider;
 import com.mob.crossing.data.ModBlockLootProvider;
 import com.mob.crossing.data.ModBlockTagsProvider;
 import com.mob.crossing.data.ModItemTagsProvider;
 import com.mob.crossing.data.ModRecipeProvider;
+import net.minecraft.Util;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.CreativeModeTabs;
+import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.food.FoodProperties;
@@ -49,6 +53,9 @@ import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
+
+import java.util.EnumMap;
+import java.util.Map;
 
 @Mod(MobCrossing.MODID)
 public class MobCrossing {
@@ -124,6 +131,19 @@ public class MobCrossing {
             .pushReaction(PushReaction.BLOCK)
             .lightLevel(state -> state.getValue(BarbecueGrillBlock.HALF) == DoubleBlockHalf.UPPER ? 0 : state.getValue(BarbecueGrillBlock.OPEN) ? 12 : 6)));
     public static final DeferredItem<BlockItem> BARBECUE_GRILL_ITEM = ITEMS.registerSimpleBlockItem("barbecue_grill", BARBECUE_GRILL);
+    public static final Map<DyeColor, DeferredBlock<PortableRadioBlock>> PORTABLE_RADIOS = Util.make(new EnumMap<>(DyeColor.class), radios -> {
+        for (DyeColor color : DyeColor.values()) {
+            String name = color.getName() + "_portable_radio";
+            DeferredBlock<PortableRadioBlock> radio = BLOCKS.register(name, () -> new PortableRadioBlock(BlockBehaviour.Properties.of()
+                    .mapColor(color)
+                    .strength(1.0F)
+                    .sound(SoundType.METAL)
+                    .noOcclusion()
+                    .pushReaction(PushReaction.DESTROY)));
+            ITEMS.registerSimpleBlockItem(name, radio, new Item.Properties().stacksTo(1));
+            radios.put(color, radio);
+        }
+    });
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<?>> PETRIFIED_DIRT_BLOCK_ENTITY = BLOCK_ENTITIES.register("petrified_dirt", ()
             -> net.minecraft.world.level.block.entity.BlockEntityType.Builder.of(PetrifiedDirtBlockEntity::new, PETRIFIED_DIRT.get())
             .build(null));
@@ -152,6 +172,7 @@ public class MobCrossing {
                 output.accept(YELLOW_PANSIE_ITEM.get());
                 output.accept(YELLOW_TULIP_ITEM.get());
                 output.accept(BARBECUE_GRILL_ITEM.get());
+                PORTABLE_RADIOS.values().forEach(output::accept);
                 output.accept(CHERRY.get());
                 output.accept(COCONUT.get());
                 output.accept(ORANGE.get());
@@ -170,6 +191,8 @@ public class MobCrossing {
             event.getGenerator().addProvider(true, new ModItemTagsProvider(event.getGenerator().getPackOutput(),
                 event.getLookupProvider(), blockTags.contentsGetter(), event.getExistingFileHelper()));
         });
+        modEventBus.addListener((GatherDataEvent event) -> event.getGenerator().addProvider(true,
+            new ModBlockStateProvider(event.getGenerator().getPackOutput(), event.getExistingFileHelper())));
         modEventBus.addListener((GatherDataEvent event) -> event.getGenerator().addProvider(true,
             new ModItemModelProvider(event.getGenerator().getPackOutput(), event.getExistingFileHelper())));
         modEventBus.addListener((GatherDataEvent event) -> event.getGenerator().addProvider(true,

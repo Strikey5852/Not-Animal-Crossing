@@ -3,6 +3,7 @@ package com.mob.crossing.data.client;
 import com.mob.crossing.MobCrossing;
 import net.minecraft.data.PackOutput;
 import net.neoforged.neoforge.common.data.LanguageProvider;
+import org.apache.commons.lang3.text.WordUtils;
 
 import java.util.HashSet;
 import java.util.Optional;
@@ -28,6 +29,8 @@ public class ModLangProvider extends LanguageProvider {
         addBlockIfAbsent(MobCrossing.YELLOW_PANSIE.get(), "Yellow Pansie");
         addBlockIfAbsent(MobCrossing.YELLOW_TULIP.get(), "Yellow Tulip");
         addBlockIfAbsent(MobCrossing.BARBECUE_GRILL.get(), "Barbecue Grill");
+        MobCrossing.PORTABLE_RADIOS.forEach((color, radio) ->
+                addBlockIfAbsent(radio.get(), WordUtils.capitalize(color.getName().replace('_', ' ')) + " Portable Radio"));
         addItemIfAbsent(MobCrossing.FOSSIL.get(), "Fossil");
         addItemIfAbsent(MobCrossing.BELL.get(), "Bell");
         addItemIfAbsent(MobCrossing.BELL_BAG.get(), "Small Bell Bag");

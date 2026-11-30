@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "bonus_rolls": 0.0,
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "mobcrossing:purple_portable_radio"
+        }
+      ],
+      "rolls": 1.0
+    }
+  ],
+  "random_sequence": "mobcrossing:blocks/purple_portable_radio"
+}

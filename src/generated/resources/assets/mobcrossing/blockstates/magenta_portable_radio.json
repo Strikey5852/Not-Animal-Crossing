@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "rotation=0": {
+      "model": "mobcrossing:block/portable_radio"
+    },
+    "rotation=1": {
+      "model": "mobcrossing:block/portable_radio_diagonal"
+    },
+    "rotation=2": {
+      "model": "mobcrossing:block/portable_radio",
+      "y": 90
+    },
+    "rotation=3": {
+      "model": "mobcrossing:block/portable_radio_diagonal",
+      "y": 90
+    },
+    "rotation=4": {
+      "model": "mobcrossing:block/portable_radio",
+      "y": 180
+    },
+    "rotation=5": {
+      "model": "mobcrossing:block/portable_radio_diagonal",
+      "y": 180
+    },
+    "rotation=6": {
+      "model": "mobcrossing:block/portable_radio",
+      "y": 270
+    },
+    "rotation=7": {
+      "model": "mobcrossing:block/portable_radio_diagonal",
+      "y": 270
+    }
+  }
+}

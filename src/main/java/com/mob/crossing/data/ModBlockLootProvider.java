@@ -19,6 +19,7 @@ import net.minecraft.world.flag.FeatureFlags;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.data.event.GatherDataEvent;
 
+import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
@@ -111,14 +112,18 @@ public class ModBlockLootProvider {
                         );
 
                         add(MobCrossing.BARBECUE_GRILL.get(), createSinglePropConditionTable(MobCrossing.BARBECUE_GRILL.get(), BarbecueGrillBlock.HALF, DoubleBlockHalf.LOWER));
+
+                        MobCrossing.PORTABLE_RADIOS.values().forEach(radio -> dropSelf(radio.get()));
                     }
 
                     @Override
                     protected Iterable<Block> getKnownBlocks() {
-                        return Set.of(MobCrossing.WEED.get(), MobCrossing.BLUE_ROSE.get(), MobCrossing.LILIE.get(),
+                        Set<Block> blocks = new HashSet<>(Set.of(MobCrossing.WEED.get(), MobCrossing.BLUE_ROSE.get(), MobCrossing.LILIE.get(),
                             MobCrossing.PINK_WINDFLOWER.get(), MobCrossing.PURPLE_HYACINTH.get(), MobCrossing.RED_COSMOS.get(),
                             MobCrossing.WHITE_MUM.get(), MobCrossing.YELLOW_PANSIE.get(), MobCrossing.YELLOW_TULIP.get(),
-                            MobCrossing.PETRIFIED_DIRT.get(), MobCrossing.BARBECUE_GRILL.get());
+                            MobCrossing.PETRIFIED_DIRT.get(), MobCrossing.BARBECUE_GRILL.get()));
+                        MobCrossing.PORTABLE_RADIOS.values().forEach(radio -> blocks.add(radio.get()));
+                        return blocks;
                     }
                 },
                 LootContextParamSets.BLOCK

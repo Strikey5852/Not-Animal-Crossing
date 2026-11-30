@@ -1,0 +1,132 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "color": "mobcrossing:block/portable_radio_color",
+    "parts": "mobcrossing:block/portable_radio_parts",
+    "particle": "#color"
+  },
+  "elements": [
+    {
+      "from": [3, 0, 6],
+      "to": [13, 6, 10],
+      "faces": {
+        "north": {
+          "uv": [0, 3, 5, 6],
+          "texture": "#color",
+          "tintindex": 0
+        },
+        "east": {
+          "uv": [0, 6, 2, 9],
+          "texture": "#color",
+          "tintindex": 0
+        },
+        "south": {
+          "uv": [0, 0, 5, 3],
+          "texture": "#color",
+          "tintindex": 0
+        },
+        "west": {
+          "uv": [5, 4, 7, 7],
+          "texture": "#color",
+          "tintindex": 0
+        },
+        "up": {
+          "uv": [5, 0, 10, 2],
+          "texture": "#color",
+          "rotation": 180,
+          "tintindex": 0
+        },
+        "down": {
+          "uv": [5, 2, 10, 4],
+          "texture": "#color",
+          "rotation": 180,
+          "tintindex": 0
+        }
+      }
+    },
+    {
+      "from": [3, 0, 6],
+      "to": [13, 6, 10],
+      "faces": {
+        "north": {
+          "uv": [0, 3, 5, 6],
+          "texture": "#parts"
+        },
+        "east": {
+          "uv": [0, 6, 2, 9],
+          "texture": "#parts"
+        },
+        "south": {
+          "uv": [0, 0, 5, 3],
+          "texture": "#parts"
+        },
+        "west": {
+          "uv": [5, 4, 7, 7],
+          "texture": "#parts"
+        },
+        "up": {
+          "uv": [5, 0, 10, 2],
+          "texture": "#parts",
+          "rotation": 180
+        },
+        "down": {
+          "uv": [5, 2, 10, 4],
+          "texture": "#parts",
+          "rotation": 180
+        }
+      }
+    },
+    {
+      "from": [0.51256, 6.00522, 9],
+      "to": [9.51256, 7.00522, 9],
+      "rotation": {
+        "angle": -22.5,
+        "axis": "z",
+        "origin": [8, 0, 8]
+      },
+      "faces": {
+        "north": {
+          "uv": [7, 4, 11.5, 4.5],
+          "texture": "#parts"
+        },
+        "south": {
+          "uv": [2, 7, 6.5, 7.5],
+          "texture": "#parts"
+        }
+      }
+    }
+  ],
+  "display": {
+    "thirdperson_righthand": {
+      "rotation": [-0.25, 0, 0],
+      "translation": [0, 2.5, 0],
+      "scale": [0.67383, 0.67383, 0.67383]
+    },
+    "thirdperson_lefthand": {
+      "rotation": [-0.25, 0, 0],
+      "translation": [0, 2.5, 0],
+      "scale": [0.67383, 0.67383, 0.67383]
+    },
+    "firstperson_righthand": {
+      "rotation": [-180, 23.25, -180],
+      "translation": [0, 7.5, 0]
+    },
+    "firstperson_lefthand": {
+      "rotation": [-180, 23.25, -180],
+      "translation": [0, 7.5, 0]
+    },
+    "ground": {
+      "translation": [0, 4.25, 0.5],
+      "scale": [0.74219, 0.74219, 0.74219]
+    },
+    "gui": {
+      "rotation": [30, 225, 0],
+      "translation": [0.0, 3.5, 0],
+      "scale": [1.125, 1.125, 1.125]
+    },
+    "fixed": {
+      "translation": [0, 5.75, 0],
+      "scale": [1.43555, 1.43555, 1.43555]
+    }
+  }
+}
